@@ -10,7 +10,7 @@ const CONFIG = {
   // oppure un form gratuito di https://formspree.io (es. "https://formspree.io/f/abcdwxyz").
   // Se lasciato vuoto, il modulo apre un'email precompilata verso rsvpEmail.
   rsvpEndpoint: "",
-  rsvpEmail: "tuaemail@esempio.it",
+  rsvpEmail: "tommaso.martorana73@gmail.com,margheritapalazzini@gmail.com",
 
   // Evento per "Aggiungi al calendario"
   calendar: {
@@ -265,6 +265,8 @@ $("#add-calendar").addEventListener("click", () => {
           <p>${yes
             ? `Grazie ${data.nome.split(" ")[0]}, non vediamo l'ora di festeggiare con te il 24 aprile 2027!`
             : `Grazie ${data.nome.split(" ")[0]} per averci avvisato. Ti penseremo!`}</p>
+          ${CONFIG.rsvpEndpoint ? "" : `<p><strong>Ultimo passo:</strong> si è aperta la tua app di posta con la risposta già scritta. Premi <strong>Invia</strong> per farcela arrivare! ✉️</p>
+          <p><small>Non si è aperto nulla? Scrivici a ${CONFIG.rsvpEmail.split(",").join(" o ")}</small></p>`}
         </div>`;
       if (yes) burst();
     } catch (err) {
