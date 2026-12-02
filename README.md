@@ -32,13 +32,38 @@ Senza configurazione, il modulo apre un'email precompilata verso `CONFIG.rsvpEma
 2. Incolla questo codice:
 
    ```js
+   const EMAIL_SPOSI = "tommaso.martorana73@gmail.com,margheritapalazzini@gmail.com";
+   const CAMPI = ["inviato", "nome", "contatto", "presenza", "adulti", "bambini",
+                  "accompagnatori", "alimentazione", "canzone", "messaggio"];
+   const TITOLI = ["Data risposta", "Nome", "Email/Telefono", "Partecipa", "Adulti", "Bambini",
+                   "Accompagnatori", "Esigenze alimentari", "Canzone", "Messaggio"];
+
    function doPost(e) {
-     const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
-     const p = e.parameter;
-     const cols = ["inviato", "nome", "contatto", "presenza", "adulti", "bambini",
-                   "accompagnatori", "alimentazione", "canzone", "messaggio"];
-     if (sheet.getLastRow() === 0) sheet.appendRow(cols);
-     sheet.appendRow(cols.map((c) => p[c] || ""));
+     const lock = LockService.getScriptLock();
+     lock.waitLock(10000);
+     try {
+       const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+       if (sheet.getLastRow() === 0) {
+         sheet.appendRow(TITOLI);
+         sheet.getRange(1, 1, 1, TITOLI.length).setFontWeight("bold");
+         sheet.setFrozenRows(1);
+       }
+       const p = e.parameter;
+       // il ' iniziale evita che un testo come "=..." venga letto come formula
+       const riga = CAMPI.map((c) => {
+         const v = String(p[c] || "");
+         return /^[=+\-@]/.test(v) ? "'" + v : v;
+       });
+       sheet.appendRow(riga);
+
+       MailApp.sendEmail(
+         EMAIL_SPOSI,
+         `RSVP: ${p.nome || "?"} — ${p.presenza || "?"}`,
+         CAMPI.map((c, i) => `${TITOLI[i]}: ${p[c] || "-"}`).join("\n")
+       );
+     } finally {
+       lock.releaseLock();
+     }
      return ContentService.createTextOutput("ok");
    }
    ```
