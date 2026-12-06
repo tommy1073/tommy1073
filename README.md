@@ -48,6 +48,11 @@ Senza configurazione, il modulo apre un'email precompilata verso `CONFIG.rsvpEma
          sheet.getRange(1, 1, 1, TITOLI.length).setFontWeight("bold");
          sheet.setFrozenRows(1);
        }
+       // colonna con la spunta da mettere a mano quando arriva il bonifico
+       const colRegalo = TITOLI.length + 1;
+       if (sheet.getRange(1, colRegalo).getValue() === "") {
+         sheet.getRange(1, colRegalo).setValue("Regalo ricevuto").setFontWeight("bold");
+       }
        const p = e.parameter;
        // il ' iniziale evita che un testo come "=..." venga letto come formula
        const riga = CAMPI.map((c) => {
@@ -55,6 +60,7 @@ Senza configurazione, il modulo apre un'email precompilata verso `CONFIG.rsvpEma
          return /^[=+\-@]/.test(v) ? "'" + v : v;
        });
        sheet.appendRow(riga);
+       sheet.getRange(sheet.getLastRow(), colRegalo).insertCheckboxes();
 
        MailApp.sendEmail(
          EMAIL_SPOSI,
