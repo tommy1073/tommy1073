@@ -9,7 +9,7 @@ const CONFIG = {
   // Opzione consigliata: Google Apps Script collegato a un Google Sheet (vedi README.md)
   // oppure un form gratuito di https://formspree.io (es. "https://formspree.io/f/abcdwxyz").
   // Se lasciato vuoto, il modulo apre un'email precompilata verso rsvpEmail.
-  rsvpEndpoint: "",
+  rsvpEndpoint: "https://script.google.com/macros/s/AKfycbxV2Vu52ZGjzFnm7zyvYi0HIfq9CyEKUcf8Ufg9OZkc8xGsn_SBrgk422kIwz_NrLvC6A/exec",
   rsvpEmail: "tommaso.martorana73@gmail.com,margheritapalazzini@gmail.com",
 
   // Evento per "Aggiungi al calendario"
